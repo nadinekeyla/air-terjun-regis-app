@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrasi Kunjungan Air Terjun</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root{--green:#2f7d5b;--light:#f3f7f5;--card:#ffffff;--text:#1f2937}
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+    body{margin:0;background:linear-gradient(180deg, rgba(47,125,91,.9), rgba(47,125,91,.5)), url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1600&auto=format&fit=crop') center/cover fixed no-repeat;min-height:100vh;display:flex;align-items:center;justify-content:center}
+    .container{width:min(720px,94vw);background:var(--card);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden}
+    header{padding:22px 20px;background:var(--light);text-align:center}
+    header h1{margin:0;font-size:1.5rem;color:var(--green)}
+    header p{margin:.35rem 0 0;color:#4b5563}
+    form{padding:18px 20px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .full{grid-column:1/-1}
+    label{display:block;font-size:.9rem;color:#374151;margin-bottom:6px}
+    input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:.95rem}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{padding:9px 12px;border-radius:999px;border:1px solid #cbd5e1;cursor:pointer}
+    .chip input{display:none}
+    .chip.active{background:#e6f2ed;border-color:var(--green);color:var(--green);font-weight:600}
+    .actions{display:flex;gap:10px;margin-top:16px}
+    button{flex:1;padding:12px;border:none;border-radius:12px;font-weight:700;cursor:pointer}
+    .submit{background:var(--green);color:#fff}
+    .download{background:#111827;color:#fff}
+    .note{font-size:.8rem;color:#6b7280;margin-top:10px}
+    footer{padding:14px 20px;background:#fafafa;border-top:1px solid #eee;font-size:.85rem;color:#6b7280;text-align:center}
+    @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Registrasi Kunjungan Air Terjun</h1>
+      <p>Isi data singkat. Waktu check-in tercatat otomatis.</p>
+    </header>
+    <form id="visitForm">
+      <div class="grid">
+        <div class="full">
+          <label>Nama</label>
+          <input type="text" name="nama" placeholder="Boleh nama panggilan" required />
+        </div>
+        <div>
+          <label>Usia</label>
+          <select name="usia" required>
+            <option value="">Pilih rentang usia</option>
+            <option value="< 17">Di bawah 17 tahun</option>
+            <option value="17–25">17–25 tahun</option>
+            <option value="26–35">26–35 tahun</option>
+            <option value="36–45">36–45 tahun</option>
+            <option value="46–55">46–55 tahun</option>
+            <option value="> 55">Di atas 55 tahun</option>
+          </select>
+        </div>
+        <div class="full" id="groupDetail" style="display:none">
+          <label>Catatan Rombongan</label>
+          <textarea name="catatan_rombongan" rows="3" placeholder="Contoh: 12 orang (2 anak-anak), 1 guide, datang pakai 3 mobil"></textarea>
+        </div>
+        <div>
+          <label>Jenis Kelamin</label>
+          <select name="gender" required>
+            <option value="">Pilih</option>
+            <option>Laki-laki</option>
+            <option>Perempuan</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="full">
+          <label>Asal Daerah Tempat Tinggal (Provinsi)</label>
+          <select name="asal" required>
+            <option value="">Pilih Provinsi</option>
+            <option>Aceh</option>
+            <option>Sumatera Utara</option>
+            <option>Sumatera Barat</option>
+            <option>Riau</option>
+            <option>Kepulauan Riau</option>
+            <option>Jambi</option>
+            <option>Sumatera Selatan</option>
+            <option>Kepulauan Bangka Belitung</option>
+            <option>Bengkulu</option>
+            <option>Lampung</option>
+            <option>Banten</option>
+            <option>DKI Jakarta</option>
+            <option>Jawa Barat</option>
+            <option>Jawa Tengah</option>
+            <option>DI Yogyakarta</option>
+            <option>Jawa Timur</option>
+            <option>Bali</option>
+            <option>Nusa Tenggara Barat</option>
+            <option>Nusa Tenggara Timur</option>
+            <option>Kalimantan Barat</option>
+            <option>Kalimantan Tengah</option>
+            <option>Kalimantan Selatan</option>
+            <option>Kalimantan Timur</option>
+            <option>Kalimantan Utara</option>
+            <option>Sulawesi Utara</option>
+            <option>Gorontalo</option>
+            <option>Sulawesi Tengah</option>
+            <option>Sulawesi Barat</option>
+            <option>Sulawesi Selatan</option>
+            <option>Sulawesi Tenggara</option>
+            <option>Maluku</option>
+            <option>Maluku Utara</option>
+            <option>Papua</option>
+            <option>Papua Barat</option>
+            <option>Papua Barat Daya</option>
+            <option>Papua Selatan</option>
+            <option>Papua Tengah</option>
+            <option>Papua Pegunungan</option>
+          </select>
+        </div>
+        <div class="full">
+          <label>Pekerjaan</label>
+          <input type="text" name="pekerjaan" placeholder="Mahasiswa, Karyawan, dll" />
+        </div>
+        <div class="full">
+          <label>Tujuan Berkunjung</label>
+          <div class="chips" id="tujuanChips">
+            <label class="chip"><input type="radio" name="tujuan" value="Rekreasi" required/>Rekreasi</label>
+            <label class="chip"><input type="radio" name="tujuan" value="Fotografi"/>Fotografi</label>
+            <label class="chip"><input type="radio" name="tujuan" value="Penelitian"/>Penelitian</label>
+            <label class="chip"><input type="radio" name="tujuan" value="Healing"/>Healing</label>
+            <label class="chip"><input type="radio" name="tujuan" value="Konten"/>Konten</label>
+          </div>
+        </div>
+        <div>
+          <label>Berapa Kali Sudah Berkunjung</label>
+          <select name="frekuensi" required>
+            <option value="">Pilih</option>
+            <option value="1">Pertama kali</option>
+            <option value="2-3">2–3 kali</option>
+            <option value="4-5">4–5 kali</option>
+            <option value=">5">Lebih dari 5 kali</option>
+          </select>
+        </div>
+        <div>
+          <label>Jumlah Orang Datang</label>
+          <select name="jumlah" required>
+            <option value="">Pilih</option>
+            <option value="1">Sendiri</option>
+            <option value="2">2 orang</option>
+            <option value="3-5">3–5 orang</option>
+            <option value="6-10">6–10 orang</option>
+            <option value=">10">Lebih dari 10 orang</option>
+          </select>
+        </div>
+      </div>
+      <p class="note">Data digunakan untuk peningkatan kualitas layanan destinasi.</p>
+      <div class="actions">
+        <button class="submit" type="submit">Kirim (Check-in)</button>
+        <button class="download" type="button" id="downloadCsv">Unduh Excel (CSV)</button>
+      </div>
+    </form>
+    <footer>Tip: Tambahkan halaman ini ke Home Screen agar terasa seperti aplikasi.</footer>
+  </div>
+
+<script>
+  // chip toggle visual
+  document.querySelectorAll('.chip').forEach(c=>{
+    const r=c.querySelector('input');
+    r.addEventListener('change',()=>{
+      document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+      if(r.checked) c.classList.add('active');
+    });
+  });
+
+  const KEY='kunjungan_air_terjun';
+  const scriptUrl='PASTE_URL_APPS_SCRIPT_DI_SINI'; // ganti dengan URL Web App Google Apps Script
+  function load(){return JSON.parse(localStorage.getItem(KEY)||'[]');}
+  function save(rows){localStorage.setItem(KEY,JSON.stringify(rows));}
+
+  // tampilkan detail rombongan bila bukan sendiri
+  const jumlahSelect=document.querySelector('select[name="jumlah"]');
+  const groupDetail=document.getElementById('groupDetail');
+  const groupInput=document.querySelector('textarea[name="catatan_rombongan"]');
+  jumlahSelect.addEventListener('change',()=>{
+    if(jumlahSelect.value && jumlahSelect.value!=='1'){
+      groupDetail.style.display='block';
+      groupInput.required=true;
+    }else{
+      groupDetail.style.display='none';
+      groupInput.required=false;
+      groupInput.value='';
+    }
+  });
+
+  document.getElementById('visitForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const fd=new FormData(e.target);
+    const jumlahVal=fd.get('jumlah')||'1';
+    const isGroup=jumlahVal!=='1';
+    const row={
+      Timestamp:new Date().toISOString(),
+      Nama:fd.get('nama'),
+      Usia:fd.get('usia'),
+      'Jenis Kelamin':fd.get('gender'),
+      'Asal Daerah':fd.get('asal'),
+      Pekerjaan:fd.get('pekerjaan')||'',
+      'Tujuan Berkunjung':fd.get('tujuan'),
+      'Frekuensi Kunjungan':fd.get('frekuensi'),
+      'Kategori Kedatangan': jumlahVal,
+      'Catatan Rombongan': isGroup?(fd.get('catatan_rombongan')||''):'' ,
+      'Tipe Kunjungan': isGroup?'Rombongan':'Individu'
+    };
+
+    // simpan lokal sebagai backup
+    const rows=load(); rows.push(row); save(rows);
+
+    // kirim ke Google Sheets via Apps Script
+    try{
+      if(scriptUrl && !scriptUrl.includes('PASTE_URL')){
+        await fetch(scriptUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(row)});
+      }
+      alert('Check-in berhasil dan tercatat di sistem. Terima kasih!');
+    }catch(err){
+      alert('Tersimpan lokal. Koneksi ke server gagal, data tetap aman di perangkat.');
+    }
+
+    e.target.reset();
+    groupDetail.style.display='none';
+    groupInput.required=false;
+    document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+  });
+
+  // CSV export (bisa dibuka di Excel)
+  document.getElementById('downloadCsv').addEventListener('click',()=>{
+    const rows=load();
+    if(!rows.length){alert('Belum ada data.');return;}
+    const headers=Object.keys(rows[0]);
+    const esc=v=>('"'+String(v).replaceAll('"','""')+'"');
+    const csv=[headers.join(',')]
+      .concat(rows.map(r=>headers.map(h=>esc(r[h]??'')).join(',')))
+      .join('\n');
+    const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url; a.download='data_kunjungan_air_terjun.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  });
+</script>
+</body>
+</html>
